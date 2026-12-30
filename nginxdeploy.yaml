@@ -1,0 +1,34 @@
+---
+- hosts: ALL 
+  tasks:
+	- name: Gather Facts
+	  ansible.builtin.setup:
+	  
+	- name: Install Nginx on Debian Systems
+	  ansible.builtin.apt:
+	    name: nginx
+		state: present
+	  when: ansible_os_family == "Debian"
+	  
+	- name: Install Nginx on Redhat Systems
+	  ansible.builtin.dnf:
+		name: nginx
+		state: present
+		
+	   when: ansible_os_family == "Redhat"
+	   
+	- name: Start and enable Nginx on debian systems
+	  ansible.builtin.systemd:
+		name: nginx
+		state: started
+		enabled: yes
+		
+	- name: start and enable nginx on redhat systems
+	  ansible.builtin.systemd:
+	    name: nginx
+		state: started
+		enabled: true
+	
+	- name: 
+		
+		
